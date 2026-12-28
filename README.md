@@ -2,13 +2,28 @@
 
 Two machine learning projects from my Introduction to Machine Learning course, both run as Kaggle competitions (Oct–Nov 2026).
 
-| Task | Approach | Validation | Public leaderboard |
+**Final result: 2nd of 66 teams** in the CNN rice competition, and 39th of 159 in order-book forecasting.
+
+| Task | Approach | Validation | Best Kaggle score |
 |---|---|---|---|
-| Rice, classical models only | Hand-crafted features + 34-model stack | 99.28% (out-of-fold) | 99.36% |
-| Rice, CNNs allowed | ConvNeXt-Tiny + EfficientNetV2-S, 5 folds | 99.44% (out-of-fold) | 99.46% |
-| Order book | Causal features + MLP | 0.455 ± 0.015 (200 held-out sequences) | 0.4486 |
+| Rice, CNNs allowed | ConvNeXt-Tiny + EfficientNetV2-S, 5 folds | 99.44% (out-of-fold) | **99.48%** (private) |
+| Rice, classical models only | Hand-crafted features + 34-model stack | 99.28% (out-of-fold) | **99.36%** (public) |
+| Order book | Causal features + MLP | 0.455 ± 0.015 (200 held-out sequences) | **0.4486** (public) |
 
 The order-book metric is weighted Pearson correlation; the GRU baseline given with the task scores 0.421.
+
+### Scores by notebook
+
+| Notebooks | Public | Private |
+|---|---|---|
+| `rice/01` 34-model stack | 0.99360 | not scored |
+| `rice/02` 10-model fast version | 0.99200 | 0.99100 (late submission) |
+| `rice/03`, `rice/04` CNN ensemble | 0.99460 | 0.99480 |
+| `tabular/01`, `tabular/02` MLP | 0.44861 | 0.43642 |
+| `tabular/03` LightGBM + MLP blend | 0.44235 | not scored |
+| `tabular/04` blend, bonus track | 0.44115 | 0.41489 |
+
+"Not scored" means the notebook was only run on the public test set, before the private data was released.
 
 ## Rice varieties
 
