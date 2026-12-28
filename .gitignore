@@ -1,0 +1,11 @@
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+data/
+artifacts/
+models/
+*.csv
+*.parquet
+*.npz
+*.pt
+*.joblib
